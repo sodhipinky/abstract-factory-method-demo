@@ -9,21 +9,8 @@ public class Main {
         System.out.println("Enter payment amount:");
         double amount = input.nextDouble();
 
-        switch (paymentMethod) {
-            case "ApplePay":
-                ApplePay applePay = new ApplePay();
-                applePay.processPayment(amount);
-                break;
-            case "Stripe":
-                Stripe stripe = new Stripe();
-                stripe.processPayment(amount);
-                break;
-            case "PayPal":
-                PayPal payPal = new PayPal();
-                payPal.processPayment(amount);
-                break;
-            default:
-                System.out.println("Invalid payment method selected.");
-        }
+        PaymentGateway gateway = PaymentFactory.getPaymentGateway(paymentMethod);
+        gateway.processPayment(amount);
+        input.close();
     }
 }
