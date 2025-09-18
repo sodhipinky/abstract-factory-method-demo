@@ -9,8 +9,8 @@ public class Main {
         System.out.println("Enter payment amount:");
         double amount = input.nextDouble();
 
-        PaymentGateway gateway = PaymentFactory.getPaymentGateway(paymentMethod);
-        gateway.processPayment(amount);
+        //PaymentGateway gateway = PaymentFactory.getPaymentGateway(paymentMethod);
+        //gateway.processPayment(amount);
         input.close();
     }
 }
