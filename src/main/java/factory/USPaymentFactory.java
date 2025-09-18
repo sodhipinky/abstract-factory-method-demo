@@ -1,3 +1,9 @@
+package factory;
+
+import model.ApplePay;
+import model.PayPal;
+import model.Stripe;
+
 public class USPaymentFactory implements PaymentGatewayFactory {
     public PaymentGateway getPaymentGateway(String method) {
         return switch (method.toLowerCase()) {
